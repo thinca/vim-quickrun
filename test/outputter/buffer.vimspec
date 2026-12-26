@@ -75,6 +75,7 @@ Describe outputter/buffer
           Assert True(bufexists('quickrun://output'))
           Assert Equal(bufnr('quickrun://output'), bufnr)
           Assert Equal(len(win_findbuf(bufnr)), 1)
+          Assert False(buflisted(bufnr))
           Assert Equal(getbufline(bufnr, 1, '$'), ['bar'])
         End
       End

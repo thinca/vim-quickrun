@@ -121,6 +121,8 @@ function s:open_result_window(outputter, session) abort
     call filter(map(wins, 'win_id2tabwin(v:val)'), 'v:val[0] is# tabnr')
     if empty(wins)
       execute config.opener fnameescape(config.bufname)
+      " Opening a buffer by name can add it to the buffer list again.
+      setlocal nobuflisted
       let opened = 1
     else
       execute wins[0][1] 'wincmd w'
